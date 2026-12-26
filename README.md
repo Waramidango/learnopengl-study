@@ -1,6 +1,6 @@
 # LearnOpenGL Study
 
-[LearnOpenGL](https://learnopengl.com/) を用いたOpenGL・リアルタイムレンダリングの学習リポジトリ。
+[LearnOpenGL](https://learnopengl.com/) を用いたOpenGL・リアルタイムレンダリングの学習リポジトリ。ここでStudyは勉強と捉えていただきたい。学術的調査をしているわけではない。
 
 Visual StudioなどのIDEに依存した環境ではなく、**WSL上でCMakeを使ってビルドできる開発環境を自分で構築すること**を目的とする。
 
@@ -563,36 +563,8 @@ GLSL shader
 
 ---
 
-## Current Progress
+## Environment
 
-### Environment
-
-* [x] WSL2 Ubuntu環境の構築
-* [x] WSLgによるGUI表示の確認
-* [x] `build-essential` の導入
-* [x] g++の導入
-* [x] CMakeの導入
-* [x] Gitの設定
-* [x] GitHub SSH認証の設定
-* [x] Gitリポジトリの作成
-* [x] `.gitignore` の設定
-* [x] GitHubへのリモートリポジトリ設定
-
-### GLFW / OpenGL
-
-* [x] GLFW 3.4の導入
-* [x] `CMakeLists.txt` の作成
-* [x] CMakeによるプロジェクトの構成・ビルド確認
-* [x] GLFWの初期化
-* [x] GLFWによるウィンドウ生成
-* [x] OpenGLコンテキストの作成
-* [x] WSL上でウィンドウをWindows側に表示
-* [x] GLAD 2の導入
-* [x] GLADをCMakeプロジェクトに組み込み
-* [x] GLADヘッダのinclude
-* [x] GLADによるOpenGL関数のロード
-* [x] `glGetString(GL_VERSION)` によるOpenGLバージョン取得
-* [ ] 最初の三角形の描画
 
 現在確認できているOpenGLバージョン：
 
@@ -601,63 +573,34 @@ OpenGL version: 4.1 (Compatibility Profile)
 Mesa 26.0.8-1ubuntu0.3
 ```
 
-### Rendering
-
-* [ ] `glClear()` による画面クリア
-* [ ] GLSLシェーダーの学習
-* [ ] Vertex Shader
-* [ ] Fragment Shader
-* [ ] VBO / VAO
-* [ ] EBO
-* [ ] テクスチャ
-* [ ] 座標変換
-* [ ] カメラ
-* [ ] ライティング
-* [ ] シャドウ
-* [ ] ポストプロセス
-* [ ] レンダリングパイプラインの理解
-
-### Future Goals
-
-* [ ] OpenGLでリアルタイムレンダラーを構築する
-* [ ] GPU上で行われる処理を理解する
-* [ ] GLSL / HLSLなどのシェーダープログラミングにつなげる
-* [ ] レンダリング技術をUE / 3DGSなどの研究・制作へ応用する
-
 ---
 
 ## Current Status
 
-現在は、
-
-```text
-C++
-  ↓
-CMake
+main.cpp
   ↓
 GLFW
-  ↓
-OpenGL Context
-  ↓
+  ├─ ウィンドウ作成
+  ├─ OpenGLコンテキスト作成
+  └─ glfwGetProcAddress
+        ↓
 GLAD
-  ↓
-OpenGL functions
-  ↓
-Mesa / WSLg
-  ↓
-Windows側のGPU
-  ↓
-Windows上にウィンドウ表示
-```
+  └─ OpenGL関数を読み込む
+        ↓
+OpenGL API
+  ├─ glClearColor
+  ├─ glClear
+  └─ glViewport
+        ↓
+Mesa
+        ↓
+D3D12
+        ↓
+Intel Iris Xe Graphics
+        ↓
+WSLg
+        ↓
+Windows側にウィンドウを表示
 
-までの環境構築が完了している。
 
-また、
-
-```cpp
-glGetString(GL_VERSION)
-```
-
-を使用して、実際にOpenGL関数をC++から呼び出せることを確認している。
-
-次の段階では、まず `glClear()` を使ってOpenGLによる画面描画を確認し、その後VBO・VAO・GLSLシェーダーを使用して**最初の三角形を描画する**。
+GLFWで環境を作り、GLADでOpenGL関数を読み込み、MesaのD3D12バックエンドを通してIntel GPUで描画し、WSLgによってWindows側にウィンドウを表示している。
