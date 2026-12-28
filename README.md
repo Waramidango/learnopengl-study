@@ -69,7 +69,15 @@ git clone https://github.com/Waramidango/learnopengl-study.git
 cd learnopengl-study
 ```
 
-### 3. ビルド
+### 3. コード作成
+```bssh
+learnopengl-study/
+├── text/
+    └── 01_Hello_Window.md
+```
+textディレクトリ内の日本語学習ドキュメントを参照しながらsrc内にコードを作成して学習を進めてください。
+
+### 4. ビルド
 
 CMake を使用してビルドします。
 
@@ -77,14 +85,6 @@ CMake を使用してビルドします。
 cmake -S . -B build
 cmake --build build
 ```
-
-### 4. コード作成
-```bssh
-learnopengl-study/
-├── text/
-    └── 01_Hello_Window.md
-```
-textディレクトリ内の日本語学習ドキュメントを参照しながらsrc内にコードを作成して学習を進めてください。
 
 ### 5. 実行
 
