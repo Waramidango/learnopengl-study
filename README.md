@@ -125,7 +125,7 @@ learnopengl-study/
 │       │       └── khrplatform.h
 │       └── src/
 │           └── gl.c
-├── shaders/                    # GLSL シェーダー配置予定
+├── shaders/                    # GLSL シェーダー
 └── build/                      # CMake 生成物（Git 管理対象外）
 ```
 
